@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <h1>Recommended Titles for {{username}}</h1>
+        <!--<ul>
+            {% for game in recommended_games %}
+                <li>{{game}}</li>
+            {% endfor %}
+        </ul>!-->
+        <ul id="gamesrecommended">
+            
+        </ul>
+        <h1>Play History</h1>
+        <ul>
+            {% for game in play_history %}
+                <li>{{game}}</li>
+            {% endfor %}
+        </ul>
+        <form action="/selectgame" method="post">
+            <h1>Select Game</h1>
+            <input type = "hidden" name = "username" value = "{{username}}">
+            <select name = "game">
+                <option value = "0"> Select a Game </option>
+                {% for game in selectable_titles %}
+                    <option value = "{{ game['id'] }}"> {{game['name']}} </option>
+                {% endfor %}
+            </select>
+            <input type = "submit" value = "Submit">
+        </form>
+        <script type="text/javascript">
+            function get_recommended_games(){
+                var userid = document.getElementById("userId");
+                var request = new XMLHttpRequest();
+                request.onreadystatechange = function(){
+                    if (request.readyState == 4 && request.status == 200){
+                        populate_recommendations(JSON.parse(request.responseText));
+                    }
+                }
+                request.open("GET", "/user/" + userid + "/getrecommended");
+                request.send();
+            }
+            function populate_recommendations(games){
+                var gameList = document.getElementById("gamesrecommended");
+                var recommendations = games['recommended'];
+                for (var i = 0; i < recommendations.length; i++){
+                    var newItem = document.createElement("li");
+                    newItem.innerText = recommendations[i];
+                    gameList.appendChild(newItem)
+                }
+            }
+        </script>
+    </body>
+</html>

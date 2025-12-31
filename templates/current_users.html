@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h1>Select User</h1>
+        <input id="username" type="text"></input><br>
+        <input type="submit" onclick="go_to_page()">
+    </body>
+    <script>
+        function go_to_page(){
+            user_id = document.getElementById("username").value;
+            window.location = "/user/" + user_id
+        }
+    </script>
+</html>
